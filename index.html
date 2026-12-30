@@ -38,13 +38,15 @@ nav{display:flex;gap:clamp(14px,2.4vw,34px)}nav a{text-decoration:none;font-size
 .flip .in{grid-template-columns:minmax(0,1fr) var(--w)}.flip .big{order:2}
 .side{display:flex;flex-direction:column;justify-content:space-between;gap:32px}.side>div{padding:clamp(6px,1.2vw,20px) 0 0 clamp(0px,1.6vw,28px)}.flip .side>div{padding-left:0}
 .small{width:58%;align-self:flex-end}.flip .small{align-self:flex-start}.small.w{width:88%}
-.room{isolation:isolate}.side>div{position:relative;z-index:3}
-@media(hover:hover){.room::before,.room::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 1.2s;pointer-events:none}
-.room::before{background:radial-gradient(circle calc(var(--s,1)*36vw) at var(--x,50%) var(--y,50%),#ffe3bd57,#ffe3bd38 28%,#ffe3bd14 58%,transparent)}
-.room::after{z-index:2;background:radial-gradient(circle calc(var(--s,1)*40vw) at var(--x,50%) var(--y,50%),transparent 34%,rgb(0 0 0/calc(var(--v,.84)*.12)) 46%,rgb(0 0 0/calc(var(--v,.84)*.42)) 64%,rgb(0 0 0/calc(var(--v,.84)*.8)) 84%,rgb(0 0 0/var(--v,.84)))}
-.room{transition:background-color .8s,color .8s}.pale{--v:.78}.pale.lit{background-color:#5a4e44;color:#f6f1ea}.room.lit::before,.room.lit::after{opacity:1;transition-duration:.6s}}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.big,.small,.work button[data-k]{position:relative}
+.big::after,.small::after,.work button[data-k]::after{content:"";position:absolute;inset:0;border:1px solid currentColor;pointer-events:none;--a:0deg;-webkit-mask:conic-gradient(from -45deg,#000 var(--a),transparent 0);mask:conic-gradient(from -45deg,#000 var(--a),transparent 0);transition:--a 1.1s cubic-bezier(.5,0,.3,1)}
+.big img,.small img,.work button[data-k] img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.hung::after{--a:360deg!important;transition-duration:1.9s!important}.hung img{transform:scale(.955)}
+@media(hover:hover){.big:hover::after,.small:hover::after,.work button[data-k]:hover::after{--a:360deg;transition-duration:1.9s}.big:hover img,.small:hover img,.work button[data-k]:hover img{transform:scale(.955)}}
+.room .in:focus-visible .big::after,.work button[data-k]:focus-visible::after{--a:360deg}
 .go{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;border:0}.room .in:hover .go{animation:line .9s cubic-bezier(.6,0,.2,1)}@keyframes line{0%{background-size:100% 1px;background-position:100% 100%}45%{background-size:0 1px;background-position:100% 100%}46%{background-size:0 1px;background-position:0 100%}100%{background-size:100% 1px;background-position:0 100%}}
-@media(prefers-reduced-motion:reduce){.room .in:hover .go{animation:none}.room::before,.room::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.room .in:hover .go{animation:none}.big::after,.small::after,.work button::after,.big img,.small img,.work button img{transition:none!important}}
 .yr{margin-top:14px;font-size:17px}.go{margin-top:26px;display:inline-block;padding-bottom:4px}
 .book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,110px);align-items:center;padding:clamp(48px,8vw,130px) var(--gr) clamp(48px,8vw,130px) var(--gl)}
 .book p{margin-top:22px;max-width:36em}.btn{display:inline-block;margin-top:30px;background:#000;color:#fff;text-decoration:none;padding:13px 24px}.btn:hover{background:#3a332b}
@@ -119,7 +121,7 @@ dialog button{background:none;border:0;color:#fff;font:15px var(--sans);min-heig
 <section class="room flip" style="--wall:#35110f;--ink:#f1efe8;--r:0.772"><a class="in" href="#loving-in-danger">
 <figure class="big"><img src="img/luan-s.jpg" srcset="img/luan-s.jpg 695w, img/luan.jpg 1390w" sizes="(max-width:760px) 100vw, 58vw" width="1390" height="1800" alt="Portrait of Luan wearing a crown of cowrie shells, looking to camera" loading="lazy"></figure>
 <div class="side"><div><h2>Loving in Danger</h2><p class="yr">2025</p><p class="go">View the project</p></div><figure class="small w"><img src="img/hud-s.jpg" srcset="img/hud-s.jpg 900w, img/hud.jpg 1800w" sizes="(max-width:760px) 50vw, 44vw" width="1800" height="1285" alt="Hud reclining across a green studio floor" loading="lazy"></figure></div></a></section>
-<section class="room pale" style="--wall:#b3a291;--ink:#171512;--r:0.773"><a class="in" href="#queer-immigrants">
+<section class="room" style="--wall:#b3a291;--ink:#171512;--r:0.773"><a class="in" href="#queer-immigrants">
 <figure class="big"><img src="img/pose-s.jpg" srcset="img/pose-s.jpg 696w, img/pose.jpg 1391w" sizes="(max-width:760px) 100vw, 58vw" width="1391" height="1800" alt="Nude figure in profile, one knee raised and hand on hip, on a pale backdrop" loading="lazy"></figure>
 <div class="side"><div><h2>Queer Immigrants</h2><p class="yr">2021</p><p class="go">View the project</p></div><figure class="small"><img src="img/gaze-s.jpg" srcset="img/gaze-s.jpg 720w, img/gaze.jpg 1440w" sizes="(max-width:760px) 50vw, 44vw" width="1440" height="1800" alt="Extreme close-up of a face looking straight to camera, a thread of white at the lips" loading="lazy"></figure></div></a></section>
 <section class="room flip" style="--wall:#2b211c;--ink:#f3ede3;--r:0.773"><a class="in" href="#under-the-same-sun">
@@ -230,10 +232,7 @@ const lift=(e,wait)=>e.animate([{opacity:0,transform:'translateY(18px)'},{opacit
 const seen=new IntersectionObserver(es=>{let n=0;es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;seen.unobserve(e);if(calm.matches||x.boundingClientRect.top<0)return;const wait=140*n++;
 if(e.matches('img')){e.parentElement.animate([{clipPath:'inset(12% 0 0 0)',opacity:0},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:1500,delay:wait,easing:ease,fill:'backwards'});e.animate([{transform:'scale(1.07)'},{transform:'none'}],{duration:2200,delay:wait,easing:ease,fill:'backwards'})}else lift(e,wait+120)})},{rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.big img,.small img,.work button[data-k] img,.grid4 a>img,.covers button img,.book figure img,.room .side>div,.work .t,.bigt,.soon h2').forEach(e=>{if(!e.matches('.grid4 a>img'))seen.observe(e)});
-document.querySelectorAll('.room').forEach(g=>{let x=0,y=0,z=1,tx=0,ty=0,on=false,run=0;const put=()=>{g.style.setProperty('--x',x.toFixed(1)+'px');g.style.setProperty('--y',y.toFixed(1)+'px');g.style.setProperty('--s',z.toFixed(3))};
-const step=()=>{x+=(tx-x)*.11;y+=(ty-y)*.11;z+=(1-z)*.06;put();run=on||Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(step):0};
-g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=g.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;if(!on){on=true;x=tx;y=ty;z=calm.matches?1:.45;put();g.classList.add('lit')}if(calm.matches){x=tx;y=ty;put()}else if(!run)run=requestAnimationFrame(step)},{passive:true});
-g.addEventListener('pointerleave',()=>{on=false;g.classList.remove('lit')})});
+if(matchMedia('(hover:none)').matches){const near=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('hung',x.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.big,.small,.work button[data-k]').forEach(e=>near.observe(e))}
 if(!calm.matches&&cur==='home'){const g=document.querySelector('.hero .sig');g&&g.animate([{clipPath:'inset(-5% 100% -5% 0)'},{clipPath:'inset(-5% 0 -5% 0)'}],{duration:2300,delay:250,easing:'cubic-bezier(.55,.1,.35,1)',fill:'backwards'});const p=document.querySelector('.hero p');p&&lift(p,g&&g.offsetWidth?1500:200)}}
 const reel=document.querySelector('.reel'),still=matchMedia('(prefers-reduced-motion:reduce)'),mouse=matchMedia('(hover:hover)');let over=false,x=0,last=0,run=0;
 const lap=()=>{const d=reel.querySelector('.dup');return d&&d.offsetParent?d.offsetLeft-reel.firstElementChild.offsetLeft:0};
