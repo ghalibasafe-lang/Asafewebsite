@@ -40,9 +40,9 @@ nav{display:flex;gap:clamp(14px,2.4vw,34px)}nav a{text-decoration:none;font-size
 .small{width:58%;align-self:flex-end}.flip .small{align-self:flex-start}.small.w{width:88%}
 .room{isolation:isolate}.side>div{position:relative;z-index:3}
 @media(hover:hover){.room::before,.room::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 1.2s;pointer-events:none}
-.room::before{background:radial-gradient(circle calc(var(--s,1)*36vw) at var(--x,50%) var(--y,50%),#ffe3bd4d,#ffe3bd33 28%,#ffe3bd14 60%,transparent)}
-.room::after{z-index:2;background:radial-gradient(circle calc(var(--s,1)*44vw) at var(--x,50%) var(--y,50%),transparent 34%,rgb(0 0 0/calc(var(--v,.56)*.12)) 46%,rgb(0 0 0/calc(var(--v,.56)*.42)) 64%,rgb(0 0 0/calc(var(--v,.56)*.8)) 84%,rgb(0 0 0/var(--v,.56)))}
-.pale{--v:.24}.room.lit::before,.room.lit::after{opacity:1;transition-duration:.6s}}
+.room::before{background:radial-gradient(circle calc(var(--s,1)*36vw) at var(--x,50%) var(--y,50%),#ffe3bd57,#ffe3bd38 28%,#ffe3bd14 58%,transparent)}
+.room::after{z-index:2;background:radial-gradient(circle calc(var(--s,1)*40vw) at var(--x,50%) var(--y,50%),transparent 34%,rgb(0 0 0/calc(var(--v,.84)*.12)) 46%,rgb(0 0 0/calc(var(--v,.84)*.42)) 64%,rgb(0 0 0/calc(var(--v,.84)*.8)) 84%,rgb(0 0 0/var(--v,.84)))}
+.room{transition:background-color .8s,color .8s}.pale{--v:.78}.pale.lit{background-color:#5a4e44;color:#f6f1ea}.room.lit::before,.room.lit::after{opacity:1;transition-duration:.6s}}
 .go{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;border:0}.room .in:hover .go{animation:line .9s cubic-bezier(.6,0,.2,1)}@keyframes line{0%{background-size:100% 1px;background-position:100% 100%}45%{background-size:0 1px;background-position:100% 100%}46%{background-size:0 1px;background-position:0 100%}100%{background-size:100% 1px;background-position:0 100%}}
 @media(prefers-reduced-motion:reduce){.room .in:hover .go{animation:none}.room::before,.room::after{transition:none}}
 .yr{margin-top:14px;font-size:17px}.go{margin-top:26px;display:inline-block;padding-bottom:4px}
